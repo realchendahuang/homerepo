@@ -1,0 +1,23 @@
+# Template-repo default: keep personal machine context & auto-generated project skills untracked.
+# After clicking "Use this template" to create your own PRIVATE HomeRepo,
+# remove the next two lines if you want to version-control `local/` and `.agents/skills/p-*` in your private repo.
+local/
+.agents/skills/p-*/
+
+# Always ignore derived index cache & local trash
+local/.index.json
+local/trash/
+
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Hard red line: NEVER commit secrets, credentials, or private keys
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519

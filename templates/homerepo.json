@@ -1,0 +1,12 @@
+{
+  "code_roots": [
+    "~/code"
+  ],
+  "exclude_names": [],
+  "active_days": 14,
+  "worktrees_root": "~/.homerepo-worktrees",
+  "aliases": {},
+  "descriptions": {},
+  "external_refs": {},
+  "descriptions_file": null
+}
