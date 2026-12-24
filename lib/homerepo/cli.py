@@ -933,16 +933,31 @@ def build_parser() -> argparse.ArgumentParser:
         "wt",
         help="Manage isolated git worktrees for parallel multi-agent editing on the same repo",
     )
-    p_wt.add_argument("wt_action", choices=("add", "list", "remove"), help="Worktree action")
-    p_wt.add_argument("repo", nargs="?", default=None, help="Repository name, alias, or directory path")
-    p_wt.add_argument("task", nargs="?", default=None, help="Task slug (for add) or task/branch/path (for remove)")
-    p_wt.add_argument("--base", default=None, help="Base git ref for `wt add` (default: HEAD)")
-    p_wt.add_argument("--branch", default=None, help="Explicit branch name for `wt add` (default: wt/<task>)")
-    p_wt.add_argument("--force", action="store_true", help="Force removal even if worktree has uncommitted changes")
-    p_wt.add_argument("--delete-branch", action="store_true", help="Also delete the worktree branch on removal")
-    p_wt.add_argument("--json", action="store_true", help="Output JSON")
-    p_wt.add_argument("--dir", "-d", default=None, help="Data directory (default: <repo>/local)")
-    p_wt.set_defaults(func=cmd_wt)
+    wt_sub = p_wt.add_subparsers(dest="wt_action", required=True)
+
+    p_wt_add = wt_sub.add_parser("add", help="Create or reuse an isolated git worktree for a task")
+    p_wt_add.add_argument("repo", help="Repository name, alias, or directory path")
+    p_wt_add.add_argument("task", help="Task slug (e.g. fix-auth)")
+    p_wt_add.add_argument("--base", default=None, help="Base git ref for `wt add` (default: HEAD)")
+    p_wt_add.add_argument("--branch", default=None, help="Explicit branch name for `wt add` (default: wt/<task>)")
+    p_wt_add.add_argument("--json", action="store_true", help="Output JSON")
+    p_wt_add.add_argument("--dir", "-d", default=None, help="Data directory (default: <repo>/local)")
+    p_wt_add.set_defaults(func=cmd_wt)
+
+    p_wt_list = wt_sub.add_parser("list", help="List active secondary git worktrees")
+    p_wt_list.add_argument("repo", nargs="?", default=None, help="Optional repository name, alias, or path")
+    p_wt_list.add_argument("--json", action="store_true", help="Output JSON")
+    p_wt_list.add_argument("--dir", "-d", default=None, help="Data directory (default: <repo>/local)")
+    p_wt_list.set_defaults(func=cmd_wt)
+
+    p_wt_rm = wt_sub.add_parser("remove", help="Safely remove an isolated git worktree and prune")
+    p_wt_rm.add_argument("repo", help="Repository name, alias, or directory path")
+    p_wt_rm.add_argument("task", help="Task slug, branch name, or worktree path")
+    p_wt_rm.add_argument("--force", action="store_true", help="Force removal even if worktree has uncommitted changes")
+    p_wt_rm.add_argument("--delete-branch", action="store_true", help="Also delete the worktree branch on removal")
+    p_wt_rm.add_argument("--json", action="store_true", help="Output JSON")
+    p_wt_rm.add_argument("--dir", "-d", default=None, help="Data directory (default: <repo>/local)")
+    p_wt_rm.set_defaults(func=cmd_wt)
 
     p_bp = sub.add_parser(
         "bootstrap-prompt",
